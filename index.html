@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Lucu & Romantis</title>
+    <style>
+        :root {
+            --pink-bg: #ffe4e1;
+            --heart-color: #ff6b81;
+            --text-color: #4a4a4a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--pink-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Animasi Hati Berjatuhan */
+        .heart-fall {
+            position: absolute;
+            top: -10%;
+            color: var(--heart-color);
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Amplop Interaktif */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: #ff8c94;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: -100px;
+            left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 100px solid #ff8c94;
+            transition: transform 0.5s;
+            transform-origin: bottom;
+        }
+
+        /* Konten Undangan (Tersembunyi Awalnya) */
+        .card {
+            position: absolute;
+            width: 260px;
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            top: 20px;
+            transition: transform 0.8s ease-in-out;
+            z-index: -1;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 { color: var(--heart-color); font-size: 1.5rem; margin-bottom: 10px; }
+        p { color: var(--text-color); font-size: 0.9rem; line-height: 1.4; }
+
+        /* State Saat Dibuka */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .card {
+            transform: translateY(-150px);
+            z-index: 5;
+        }
+
+        .btn-close {
+            margin-top: 15px;
+            background: var(--heart-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelope">
+        <div class="card">
+            <h1>Hai Sayang! ❤️</h1>
+            <p>Aku mau ajak kamu jalan-jalan hari Sabtu nanti. Ga ada alasan buat nolak ya!</p>
+            <p><strong>Jam: 19.00 WIB</strong><br>Tempat: Rahasia (pake baju cantik!)</p>
+            <button class="btn-close">I Will Be There! ✨</button>
+        </div>
+        <div class="envelope">
+            <span style="color: white; font-weight: bold; font-size: 1.2rem;">Klik Aku! 💌</span>
+        </div>
+    </div>
+
+    <script>
+        // Animasi Hati
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Logika Buka Undangan
+        const envelope = document.getElementById('envelope');
+        envelope.addEventListener('click', () => {
+            envelope.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
